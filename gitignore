@@ -1,0 +1,7 @@
+# Dataset is downloaded by the notebook; don't commit it
+AgentHallu_repo/
+
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
+.venv/
