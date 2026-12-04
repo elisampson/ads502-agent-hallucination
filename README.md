@@ -24,7 +24,7 @@ This project uses classification models to answer three questions:
 - **Feature engineering:** 15 behavior features per run (steps, tool calls, tool errors, repeated calls, text lengths, hedging words), plus agent framework, model and domain, plus TF-IDF text features.
 - **Models:** majority baseline, logistic regression, k-NN, naive Bayes, decision tree, random forest, gradient boosting, neural network (MLP), and logistic regression with text.
 - **Validation:** 20% held-out test set, 5-fold stratified group cross-validation and grid-search tuning, with ROC-AUC, balanced accuracy, F1, recall and precision as metrics.
-- **Early detection:** evaluated only on the training split with 5-fold grouped cross-validation. The strict version excludes hallucinated runs whose labeled failure step is at or before *k* (or unknown); `hallucination_step` is used only to filter evaluation rows, never as a feature. The Sections 5–6 full-run model is retrospective because it uses the complete history and final answer.
+- **Early detection:** evaluated only on the training split with 5-fold grouped cross-validation. The strict version excludes hallucinated runs whose labeled failure step is at or before *k* (or unknown) and clean runs with *k* or fewer steps, so both classes are still running at step *k*; `hallucination_step` is used only to filter evaluation rows, never as a feature. The Sections 5–6 full-run model is retrospective because it uses the complete history and final answer.
 - **Exploratory feature tests:** Mann–Whitney p-values are reported with Benjamini–Hochberg adjustment.
 
 ## Key results
@@ -36,7 +36,7 @@ This project uses classification models to answer three questions:
 | Test ROC-AUC / balanced accuracy | 0.69 / 0.60 |
 | Most important factor | Which LLM powers the agent, then agent framework and domain |
 | Early-in-run ROC-AUC | Training split: 0.706 at *k* = 0; 0.725 at *k* = 10 |
-| Strict early-detection ROC-AUC | 0.706 at *k* = 0; 0.857 at *k* = 10 (223 of 555 training runs remain) |
+| Strict early-detection ROC-AUC | 0.706 at *k* = 0; 0.695–0.702 at *k* = 1–2; 0.59–0.65 at *k* = 3–8; 0.492 at *k* = 10 (67 of 555 training runs remain). No improvement over pre-run information alone |
 | Adjusted exploratory associations | Question length (BH *p* = 0.0246) and final-answer hedging (BH *p* = 0.0481); history hedging is not significant after adjustment (BH *p* = 0.1049) |
 
 Strict early-detection scores are calculated on a different, shrinking subset at each *k* and should not be compared directly across *k*. They are exploratory and use training data only; the held-out test set is not used in Section 7.
